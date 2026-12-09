@@ -1,0 +1,14 @@
+#exclude-all
+*
+
+#include-on-every-level
+!.gitignore
+
+#include-on-root-level
+!/README.md
+!/index.ts
+!/license
+!/test.png
+!/test.ts
+!/xdg-open
+
