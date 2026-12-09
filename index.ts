@@ -93,6 +93,10 @@ export async function open(
     target = encodeURI(target);
   }
 
+  if (os === "android") {
+    command = "termux-open";
+  }
+
   if (os === "darwin") {
     command = "open";
 
