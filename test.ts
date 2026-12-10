@@ -25,7 +25,10 @@ Deno.test({
   fn(): void {
     const currentDir = getDir(import.meta.url);
     assert(isAbsolute(currentDir));
-    assertEquals(currentDir.slice(currentDir.length - 4), "open");
+    assertEquals(
+      currentDir.slice(currentDir.length - 6),
+      "opener",
+    );
   },
 });
 

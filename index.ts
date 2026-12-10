@@ -93,64 +93,57 @@ export async function open(
     target = encodeURI(target);
   }
 
-  if (os === "android") {
-    command = "termux-open";
-  }
-
-  if (os === "darwin") {
-    command = "open";
-
-    if (options.wait) {
-      cliArguments.push("--wait-apps");
-    }
-
-    if (options.background) {
-      cliArguments.push("--background");
-    }
-
-    if (options.app) {
-      cliArguments.push("-a", options.app);
-    }
-  } else if (os === "windows") {
-    command = "cmd";
-    cliArguments.push("/s", "/c", "start", "", "/b");
-
-    if (options.wait) {
-      cliArguments.push("/wait");
-    }
-
-    if (options.app) {
-      cliArguments.push(options.app);
-    }
-
-    if (appArguments.length > 0) {
-      cliArguments.push(...appArguments);
-    }
-  } else {
-    const wsl = await isWsl();
-    if (options.app) {
-      command = options.app;
-    } else if (wsl) {
-      command = "wslview";
-    } else {
-      // When bundled by Webpack, there's no actual package file path and no local `xdg-open`.
+  switch (true) {
+    case os === "android":
+      command = "termux-open";
+      break;
+    case os === "darwin":
+      command = "open";
+      if (options.wait) {
+        cliArguments.push("--wait-apps");
+      }
+      if (options.background) {
+        cliArguments.push("--background");
+      }
+      if (options.app) {
+        cliArguments.push("-a", options.app);
+      }
+      break;
+    case os === "windows":
+      command = "cmd";
+      cliArguments.push(
+        "/s", "/c", "start", "", "/b",
+      );
+      if (options.wait) {
+        cliArguments.push("/wait");
+      }
+      if (options.app) {
+        cliArguments.push(options.app);
+      }
+      if (appArguments.length > 0) {
+        cliArguments.push(...appArguments);
+      }
+      break;
+    default:
+      // When bundled by Webpack,
+      // there's no actual package file path
+      // and no local `xdg-open`.
       const isBundled = !getDir(import.meta.url) ||
         getDir(import.meta.url) === "/";
-
-      // Check if local `xdg-open` exists and is executable.
+      // Check if local `xdg-open` exists
+      // and is executable.
       const exeLocalXdgOpen = await isFile(localXdgOpenPath);
-
-      const useSystemXdgOpen = isBundled || !exeLocalXdgOpen;
-      command = useSystemXdgOpen ? "xdg-open" : localXdgOpenPath;
-    }
-
-    if (appArguments.length > 0) {
-      cliArguments.push(...appArguments);
-    }
+      const useSystemXdgOpen = isBundled ||
+        !exeLocalXdgOpen;
+      command = useSystemXdgOpen
+        ? "xdg-open" : localXdgOpenPath;
+      break;
   }
 
+  if (appArguments.length > 0) {
+    cliArguments.push(...appArguments);
+  }
   cliArguments.push(target);
-
   if (os === "darwin" && appArguments.length > 0) {
     cliArguments.push("--args", ...appArguments);
   }
