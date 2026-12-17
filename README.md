@@ -32,6 +32,42 @@ await open('https://google.com', {app: ['google chrome', '--incognito']});
 
 > ⚠ Note: on Windows, if you have search parameters in your URL, you need need to wrap the `&` char in quote marks. See [#9](https://github.com/skoshx/deno-open/issues/9) ⚠
 
+## CLI
+
+The package ships with a CLI called `opener`, so you can open files, URLs and executables right from the terminal.
+
+### Install
+
+```sh
+deno install -g -n opener --allow-read --allow-run cli.ts
+# add ~/.deno/bin to PATH, e.g. in ~/.zshrc:
+export PATH="$HOME/.deno/bin:$PATH"
+```
+
+### Usage
+
+```sh
+# Open a file with the default app
+opener image.png
+
+# Open a URL in the default browser
+opener https://google.com
+
+# Wait for the opened app to quit
+opener image.png --wait
+
+# Open with a specific app
+opener https://google.com --app firefox
+
+# Pass arguments to the app (repeatable)
+opener https://google.com --app chrome --app-arg --incognito
+
+# Encode the target as a URL
+opener "https://example.com?a=1&b=2" --url
+```
+
+Run `opener --help` for all options.
+
 ## API
 
 It uses the command `open` on macOS, `start` on Windows and `xdg-open` on other platforms.

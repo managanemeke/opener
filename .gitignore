@@ -6,6 +6,7 @@
 
 #include-on-root-level
 !/README.md
+!/cli.ts
 !/index.ts
 !/license
 !/test.png
